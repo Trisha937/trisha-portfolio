@@ -26,6 +26,7 @@ export interface ProjectItem {
   bullets: string[];
   metrics?: string[];
   githubUrl?: string;
+  imageUrl?: string;
 }
 
 export interface AchievementItem {
@@ -130,6 +131,7 @@ export const RESUME_DATA = {
       ],
       metrics: ['3-Turn Sliding Buffer', 'Page-Level Citations', 'Streaming Groq Inference'],
       githubUrl: 'https://github.com/Trisha937/EduFocus',
+      imageUrl: '/images/edufocus.jpg',
     },
     {
       id: 'snapskill',
@@ -148,6 +150,7 @@ export const RESUME_DATA = {
       ],
       metrics: ['ATS Keyword Alignment', 'Prompt-Engineered', 'End-to-End Enhancement'],
       githubUrl: 'https://github.com/Trisha937/SnapSkill',
+      imageUrl: '/images/snapskill.jpg',
     },
     {
       id: 'herguide',
@@ -166,6 +169,7 @@ export const RESUME_DATA = {
       ],
       metrics: ['Top 25 All-India (WWT)', 'Hindi Voice & Text QnA', 'AI Scam Detection'],
       githubUrl: 'https://github.com/Trisha937/HerGuide',
+      imageUrl: '/images/herguide.jpg',
     },
   ] as ProjectItem[],
   achievements: [

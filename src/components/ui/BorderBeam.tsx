@@ -25,7 +25,7 @@ export function BorderBeam({ duration = 6, className = '' }: BorderBeamProps) {
         className="absolute -inset-[100%]"
         style={{
           background:
-            'conic-gradient(from 0deg, transparent 0deg 270deg, rgba(52, 211, 153, 0.95) 315deg, rgba(45, 212, 191, 0.9) 345deg, transparent 360deg)',
+            'conic-gradient(from 0deg, transparent 0deg 270deg, rgba(184, 156, 255, 0.95) 315deg, rgba(170, 136, 255, 0.9) 345deg, transparent 360deg)',
         }}
       />
     </div>

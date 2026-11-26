@@ -1,7 +1,7 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useInView } from 'framer-motion';
 
-const CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/•';
+const CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/_';
 
 interface DecryptedTextProps {
   text: string;
@@ -9,17 +9,18 @@ interface DecryptedTextProps {
 }
 
 /**
- * React Bits-inspired decrypted text reveal on scroll-into-view.
+ * React Bits-style decrypted text reveal on scroll-into-view and on hover.
  */
 export function DecryptedText({ text, className = '' }: DecryptedTextProps) {
   const ref = useRef<HTMLSpanElement | null>(null);
-  const isInView = useInView(ref, { once: true, amount: 0.6 });
+  const isInView = useInView(ref, { once: true, amount: 0.5 });
   const [output, setOutput] = useState(text);
+  const timerRef = useRef<number | null>(null);
 
-  useEffect(() => {
-    if (!isInView) return;
+  const runScramble = useCallback(() => {
+    if (timerRef.current) window.clearInterval(timerRef.current);
     let iteration = 0;
-    const interval = window.setInterval(() => {
+    timerRef.current = window.setInterval(() => {
       setOutput(
         text
           .split('')
@@ -30,18 +31,23 @@ export function DecryptedText({ text, className = '' }: DecryptedTextProps) {
           })
           .join(''),
       );
-      iteration += 0.75;
+      iteration += 0.85;
       if (iteration >= text.length) {
         setOutput(text);
-        window.clearInterval(interval);
+        if (timerRef.current) window.clearInterval(timerRef.current);
       }
-    }, 28);
+    }, 24);
+  }, [text]);
 
-    return () => window.clearInterval(interval);
-  }, [isInView, text]);
+  useEffect(() => {
+    if (isInView) runScramble();
+    return () => {
+      if (timerRef.current) window.clearInterval(timerRef.current);
+    };
+  }, [isInView, runScramble]);
 
   return (
-    <span ref={ref} className={className}>
+    <span ref={ref} onMouseEnter={runScramble} className={className}>
       {output}
     </span>
   );
